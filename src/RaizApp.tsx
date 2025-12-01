@@ -10,6 +10,7 @@ import { Recetas } from "./paginas/recetas";
 import type { ImagePanType } from './types';
 import { ModalLogin, BotonCompra, Carro, Footer, CustomHeader, SearchBar } from './ComponentesCompartidos'; 
 import { useCarrito, useOrdenHistorial, useAuth, useCategorias } from "./personalHooks";
+import { buildApiUrl, API_CONFIG } from './config/api';
 
 
 
@@ -48,7 +49,7 @@ useEffect(() => {
   const cargarDesdeApi = async () => {
     try {
       // 👈 SIEMPRE vía gateway + /api
-      const resp = await fetch("https://36txx18f-8085.brs.devtunnels.ms/api/productos/front/listar");
+      const resp = await fetch(buildApiUrl('GATEWAY_SERVICE', '/api/productos/front/listar'));
 
       console.log("Status backend:", resp.status);
 
@@ -162,7 +163,7 @@ useEffect(() => {
     try {
       setCargandoReporte(true);
       const resp = await fetch(
-        "https://36txx18f-8086.brs.devtunnels.ms/api/reportes/front/general"
+        buildApiUrl('REPORT_SERVICE', '/api/reportes/front/general')
       ); 
       if (!resp.ok) {
         alert("Error al obtener el reporte.");

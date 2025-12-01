@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button, Modal } from "react-bootstrap";
 import type { ImagePanType } from "../types/ImagePanType";
+import { buildApiUrl } from "../config/api";
 
 interface BotonCompraProps {
   carrito: ImagePanType[];
@@ -51,20 +52,29 @@ export function BotonCompra({
       };
 
       // 2) Crear el pedido en el microservicio (OrderServices - puerto 8084)
+      const url = buildApiUrl('ORDER_SERVICE', '/api/pedidos/front');
+      console.log('URL de pedido:', url);
+      console.log('DTO enviado:', pedidoDTO);
+      
       const respPedido = await fetch(
-        "https://36txx18f-8084.brs.devtunnels.ms/api/pedidos/front",
+        url,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Accept": "application/json",
           },
           body: JSON.stringify(pedidoDTO),
         }
       );
 
+      console.log('Respuesta status:', respPedido.status);
+      console.log('Respuesta headers:', respPedido.headers);
+
       if (!respPedido.ok) {
-        console.error("Error al crear el pedido:", await respPedido.text());
-        alert("Hubo un problema al crear el pedido 😥");
+        const errorText = await respPedido.text();
+        console.error("Error al crear el pedido:", errorText);
+        alert(`Hubo un problema al crear el pedido 😥 (${respPedido.status}): ${errorText}`);
         return;
       }
 
@@ -73,7 +83,7 @@ export function BotonCompra({
 
       // 3) Pedir el resumen de boleta al microservicio de boleta
       const respBoleta = await fetch(
-        `https://36txx18f-8084.brs.devtunnels.ms/api/boletas/resumen/${pedidoId}`
+        buildApiUrl('ORDER_SERVICE', `/api/boletas/resumen/${pedidoId}`)
       );
 
       if (!respBoleta.ok) {

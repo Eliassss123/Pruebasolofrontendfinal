@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
+import { buildApiUrl } from "../config/api";
 
 interface ModalLoginProps {
   onLogin: (correo: string) => void;
@@ -31,7 +32,7 @@ export const ModalLogin: React.FC<ModalLoginProps> = ({ onLogin }) => {
       });
 
       const resp = await fetch(
-        `https://36txx18f-8081.brs.devtunnels.ms/api/auth/login?${params.toString()}`,
+        `${buildApiUrl('AUTH_SERVICE', '/api/auth/login')}?${params.toString()}`,
         { method: "POST" }
       );
 
