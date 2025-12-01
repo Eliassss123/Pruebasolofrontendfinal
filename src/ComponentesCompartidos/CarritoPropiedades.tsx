@@ -1,6 +1,6 @@
 import React from "react";
 import { Container, Button, Card, Row, Col } from "react-bootstrap";
-import type { ImagePanType } from "../types/ImagePanType";
+import type { ImagePanType } from "../types";
 
 
 // Props para el componente Carro

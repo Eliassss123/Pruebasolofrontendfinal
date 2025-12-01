@@ -1,23 +1,11 @@
 import { useState } from "react";
 import type { ImagePanType } from "../types/ImagePanType";
 
-
-
-
-
-
-
-
-
-{/*  Hook personalizado para gestionar el historial de búsquedas y abrir modales */}
+//Hook personalizado para gestionar el historial de búsquedas y abrir modales 
 interface UseOrdenHistorialReturn {
   busquedasPrevias: string[];
   funcOrdenHistorial: (query: string) => void;
 }
-
-
-
-
 
 export const useOrdenHistorial = (
   images: ImagePanType[],
@@ -29,6 +17,7 @@ export const useOrdenHistorial = (
   // Función para manejar la búsqueda y actualizar el historial
   const funcOrdenHistorial = (query: string) => {
     if (!query.trim()) return;
+
 
     // Actualiza historial
     setBusquedasPrevias(prev => [query, ...prev.filter(t => t !== query)].slice(0, 5));
@@ -48,4 +37,16 @@ export const useOrdenHistorial = (
 
   // Retorna el historial y la función de búsqueda
   return { busquedasPrevias, funcOrdenHistorial };
+
+
+      async function cargarHistorial(correoUsuario: string) {
+      const resp = await fetch(
+        `https://36txx18f-8084.brs.devtunnels.ms/api/pedidos/usuario/${encodeURIComponent(
+          correoUsuario
+        )}`
+      );
+      if (!resp.ok) throw new Error("Error al obtener historial de pedidos");
+      const pedidos = await resp.json();
+      return pedidos;
+    }
 };

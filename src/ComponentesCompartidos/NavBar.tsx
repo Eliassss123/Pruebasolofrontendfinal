@@ -1,5 +1,5 @@
 import React from 'react';
-import type { NavItemType } from '../NavBarType'; // para el archivo aparte
+import type { NavItemType } from '../types'; // para el archivo aparte
 
 
 // Props para el componente Navbar

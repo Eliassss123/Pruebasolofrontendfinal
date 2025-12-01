@@ -7,9 +7,6 @@ export interface panesPropiedades {
     categoria?:string;
 
 }
-
-
-
 export const panes:panesPropiedades[] = [
     {
         "series": 1,

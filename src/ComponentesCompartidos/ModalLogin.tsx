@@ -1,44 +1,62 @@
-// ComponentesCompartidos/ModalLogin.tsx
 import { useState } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 
 interface ModalLoginProps {
-  onLogin: () => void; // función para activar isAuthenticated
+  onLogin: (correo: string) => void;
 }
 
 export const ModalLogin: React.FC<ModalLoginProps> = ({ onLogin }) => {
   const [usuario, setUsuario] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  // Lista de usuarios permitidos
-  const usuariosPermitidos = [
-    { usuario: "admin", password: "1234" },
-    { usuario: "elias", password: "1234" },
-    { usuario: "benjamin", password: "1234" },
-  ];
-
-  // Maneja el intento de login
-  const handleLogin = () => {
-    const valido = usuariosPermitidos.some(
-      (u) => u.usuario === usuario && u.password === password
-    );
-
-    // Si las credenciales son válidas, llama a onLogin
-    if (valido) {
-      onLogin(); // activa isAuthenticated en la app
-    } else {
-      alert("Usuario o contraseña incorrectos");
-    }
-  };
-
-  // Limpia los campos de usuario y contraseña
   const handleLimpiar = () => {
     setUsuario("");
     setPassword("");
   };
 
+  const handleLogin = async () => {
+    if (!usuario || !password) {
+      alert("Debes ingresar usuario y contraseña");
+      return;
+    }
 
-  // Renderiza el modal de login
+    try {
+      setLoading(true);
+
+      // Ajusta los nombres de parámetros según tu microservicio de auth
+      const params = new URLSearchParams({
+        correo: usuario,
+        contrasena: password,
+      });
+
+      const resp = await fetch(
+        `https://36txx18f-8081.brs.devtunnels.ms/api/auth/login?${params.toString()}`,
+        { method: "POST" }
+      );
+
+      if (resp.ok) {
+        console.log("Login OK");
+        onLogin(usuario);        // <- acá avisamos al hook con el correo
+        handleLimpiar();
+        return;
+      }
+
+      if (resp.status === 401) {
+        alert("Usuario o contraseña incorrectos");
+        return;
+      }
+
+      const msg = await resp.text();
+      alert(`Error en login (HTTP ${resp.status}): ${msg}`);
+    } catch (err) {
+      console.error("Error de red en login:", err);
+      alert("No se pudo conectar con el servicio de autenticación.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Modal show centered>
       <Modal.Header>
@@ -46,36 +64,41 @@ export const ModalLogin: React.FC<ModalLoginProps> = ({ onLogin }) => {
       </Modal.Header>
       <Modal.Body>
         <Form>
-          <Form.Group className="mb-3" controlId="inputUsuario">
-            <Form.Label>Usuario</Form.Label>
+          <Form.Group className="mb-3" controlId="loginUsuario">
+            <Form.Label>Usuario (correo)</Form.Label>
             <Form.Control
-              type="text"
-              placeholder="Ingresa tu usuario"
+              type="email"
+              placeholder="admin@pancomido.cl"
               value={usuario}
               onChange={(e) => setUsuario(e.target.value)}
-              required
             />
           </Form.Group>
 
-{/*  Campo de contraseña  */}
-          <Form.Group className="mb-3" controlId="inputPassword">
+          <Form.Group className="mb-3" controlId="loginPassword">
             <Form.Label>Contraseña</Form.Label>
             <Form.Control
               type="password"
               placeholder="Ingresa tu contraseña"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required
             />
           </Form.Group>
         </Form>
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" type="button" onClick={handleLimpiar}>
+        <Button
+          variant="secondary"
+          onClick={handleLimpiar}
+          disabled={loading}
+        >
           Limpiar
         </Button>
-        <Button variant="primary" type="button" onClick={handleLogin}>
-          Ingresar
+        <Button
+          variant="primary"
+          onClick={handleLogin}
+          disabled={loading}
+        >
+          {loading ? "Ingresando..." : "Ingresar"}
         </Button>
       </Modal.Footer>
     </Modal>

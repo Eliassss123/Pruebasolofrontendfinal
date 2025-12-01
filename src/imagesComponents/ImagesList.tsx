@@ -3,9 +3,6 @@ import React from "react";
 import type { ImagePanType } from "../types/ImagePanType";
 
 
-
-
-
 // Props para los panes
 interface ListaPanesPropiedades {
   panes: panesPropiedades[];
@@ -15,10 +12,8 @@ interface ListaPanesPropiedades {
 interface ListaImagenesPropiedades {
   images: ImagePanType[];
   onBuy: (item: ImagePanType) => void;
-  onView: (item: ImagePanType) => void; // nueva prop
+  onView: (item: ImagePanType) => void; 
 }
-
-
 // Componente de lista de imagenes
 export const ImagesList: React.FC<ListaImagenesPropiedades> = ({ images, onBuy, onView }) => {
   return (
@@ -52,18 +47,3 @@ export const ImagesList: React.FC<ListaImagenesPropiedades> = ({ images, onBuy, 
 };
 
 
-
-
-// Componente de lista de robots
-export const ListaPanes: React.FC<ListaPanesPropiedades> = ({ panes }) => {
-  return (
-    <div className="gifs-container">
-      {panes.map((pan) => (
-        <div key={pan.id} className="gif-card">
-          <img src={pan.avatar} alt={pan.name} />
-          <h3>{pan.name}</h3>
-        </div>
-      ))}
-    </div>
-  );
-};
