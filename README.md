@@ -1,4 +1,71 @@
-# React + TypeScript + Vite
+# Pan Comido - React + TypeScript + Vite
+
+Aplicación frontend para Pan Comido construida con React, TypeScript y Vite.
+
+## Configuración de Variables de Entorno
+
+Este proyecto utiliza variables de entorno para configurar las URLs de los servicios backend. 
+
+### Desarrollo Local
+
+1. Copia el archivo `.env.example` a `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Las variables ya están configuradas con las URLs de desarrollo. Si necesitas cambiarlas, edita `.env.local`.
+
+### Despliegue en Vercel
+
+Para desplegar en Vercel, necesitas configurar las siguientes variables de entorno en el dashboard de Vercel:
+
+1. Ve a tu proyecto en [Vercel Dashboard](https://vercel.com/dashboard)
+2. Navega a **Settings** → **Environment Variables**
+3. Agrega las siguientes variables:
+
+   ```
+   VITE_AUTH_SERVICE_URL=https://36txx18f-8081.brs.devtunnels.ms
+   VITE_INVENTORY_SERVICE_URL=https://36txx18f-8082.brs.devtunnels.ms
+   VITE_ORDER_SERVICE_URL=https://36txx18f-8084.brs.devtunnels.ms
+   VITE_GATEWAY_SERVICE_URL=https://36txx18f-8085.brs.devtunnels.ms
+   VITE_REPORT_SERVICE_URL=https://36txx18f-8086.brs.devtunnels.ms
+   VITE_EUREKA_SERVICE_URL=https://36txx18f-8761.brs.devtunnels.ms
+   VITE_CONFIG_SERVICE_URL=https://36txx18f-8888.brs.devtunnels.ms
+   ```
+
+4. Asegúrate de que estas variables estén configuradas para **Production**, **Preview** y **Development** según sea necesario.
+
+5. Después de agregar las variables, Vercel reconstruirá automáticamente tu proyecto.
+
+## Scripts Disponibles
+
+- `npm run dev` - Inicia el servidor de desarrollo
+- `npm run build` - Construye la aplicación para producción
+- `npm run preview` - Previsualiza la build de producción
+- `npm test` - Ejecuta los tests
+- `npm run test:watch` - Ejecuta los tests en modo watch
+- `npm run test:ui` - Ejecuta los tests con UI
+
+## Estructura del Proyecto
+
+- `src/config/api.ts` - Configuración centralizada de URLs de API
+- `src/ComponentesCompartidos/` - Componentes reutilizables
+- `src/personalHooks/` - Hooks personalizados
+- `src/paginas/` - Páginas de la aplicación
+
+## Servicios Backend
+
+El proyecto se conecta a los siguientes servicios backend:
+
+- **Auth Service** (8081): Autenticación de usuarios
+- **Inventory Service** (8082): Gestión de inventario
+- **Order Service** (8084): Gestión de pedidos y boletas
+- **Gateway Service** (8085): Gateway principal para productos
+- **Report Service** (8086): Generación de reportes
+- **Eureka** (8761): Service discovery
+- **Config Server** (8888): Configuración centralizada
+
+---
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
